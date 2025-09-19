@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-trading-border;
+  }
+  body {
+    @apply bg-trading-bg text-white font-sans;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-trading-panel;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-trading-border rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-600;
+  }
+}
+
+@layer components {
+  .trading-panel {
+    @apply bg-trading-panel border border-trading-border rounded-lg;
+  }
+  
+  .trading-button {
+    @apply px-4 py-2 rounded-md font-medium transition-all duration-200;
+  }
+  
+  .trading-button-green {
+    @apply bg-trading-green text-black hover:bg-green-400 active:scale-95;
+  }
+  
+  .trading-button-red {
+    @apply bg-trading-red text-white hover:bg-red-500 active:scale-95;
+  }
+  
+  .trading-input {
+    @apply bg-trading-panel border border-trading-border rounded-md px-3 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-trading-green focus:border-trading-green transition-all;
+  }
+  
+  .chart-container {
+    @apply bg-black rounded-lg overflow-hidden;
+  }
+  
+  .order-book-row {
+    @apply flex justify-between items-center px-3 py-1 hover:bg-opacity-10 transition-colors;
+  }
+  
+  .candlestick-green {
+    @apply bg-trading-green border-trading-green;
+  }
+  
+  .candlestick-red {
+    @apply bg-trading-red border-trading-red;
+  }
+  
+  .price-up {
+    @apply text-trading-green;
+  }
+  
+  .price-down {
+    @apply text-trading-red;
+  }
+}
